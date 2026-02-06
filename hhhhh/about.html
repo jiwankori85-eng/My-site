@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Fresh Diet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            text-decoration: underline;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .page-header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            color: #2ecc71;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+            border-radius: 2px;
+        }
+
+        /* About Content */
+        .about-section {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease-out;
+            border-left: 5px solid #2ecc71;
+        }
+
+        .about-section h2 {
+            color: #27ae60;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            font-size: 1.1em;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        /* Two Column Content */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .column-text h3 {
+            color: #27ae60;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .column-text p {
+            font-size: 1.05em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .column-image {
+            font-size: 8em;
+            text-align: center;
+            animation: bounce 3s ease-in-out infinite;
+        }
+
+        /* Mission & Vision Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #2ecc71;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(46, 204, 113, 0.2);
+        }
+
+        .card-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #27ae60;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin-top: 80px;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .timeline-item:nth-child(even) > div {
+            direction: ltr;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #2ecc71;
+        }
+
+        .timeline-year {
+            font-size: 1.3em;
+            color: #2ecc71;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h4 {
+            color: #27ae60;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .timeline-image {
+            font-size: 6em;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin: 10px 0;
+            opacity: 0.9;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+        }
+
+        .footer-links a {
+            color: #2ecc71;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2em;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 0.9em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🥗 Fresh Diet</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>About Fresh Diet</h1>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Our Story -->
+        <div class="about-section">
+            <h2>Our Story</h2>
+            <p>Fresh Diet started with a simple vision: to bring the freshest, healthiest fruits directly to the homes and businesses of our community. What began as a small neighborhood fruit stand has grown into a trusted supplier of premium organic fruits.</p>
+            <p>We understand that quality matters, especially when it comes to what you feed your family. That's why we partner with local organic farms and carefully select every fruit to ensure it meets our high standards.</p>
+        </div>
+
+        <!-- Two Column Section -->
+        <div class="two-column">
+            <div class="column-text">
+                <h3>Quality You Can Trust</h3>
+                <p>At Fresh Diet, every fruit is handpicked and inspected for quality. We work directly with trusted organic farms to ensure freshness from harvest to your table.</p>
+                <p>Our commitment to quality means you won't find any compromises. We deliver fruits that are ripe, juicy, and packed with nutrients.</p>
+            </div>
+            <div class="column-image">🌱🥗🍎</div>
+        </div>
+
+        <!-- Mission & Vision -->
+        <h2 class="section-title">Our Core Values</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>To provide the freshest, highest quality organic fruits at affordable prices, making healthy eating accessible to everyone in our community.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👁️</div>
+                <h3>Our Vision</h3>
+                <p>To become the most trusted fruit delivery service known for exceptional quality, reliability, and customer care in our region.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💚</div>
+                <h3>Our Promise</h3>
+                <p>100% fresh fruits, same-day delivery, competitive pricing, and customer satisfaction guaranteed. Your health is our priority.</p>
+            </div>
+        </div>
+
+        <!-- Why Us -->
+        <h2 class="section-title">Why Choose Fresh Diet?</h2>
+        <div class="about-section">
+            <p><strong style="color: #2ecc71;">✅ Farm Fresh Quality:</strong> All fruits are sourced from trusted organic farms and delivered within 24 hours of picking.</p>
+            <p><strong style="color: #2ecc71;">✅ Competitive Pricing:</strong> We offer the best prices without compromising on quality. Bulk orders get special discounts.</p>
+            <p><strong style="color: #2ecc71;">✅ Easy Ordering:</strong> Order via WhatsApp, phone call, email, or visit our shop. We make it convenient for you.</p>
+            <p><strong style="color: #2ecc71;">✅ Same-Day Delivery:</strong> Free delivery on orders above 500 PKR within our service area.</p>
+            <p><strong style="color: #2ecc71;">✅ Customer Satisfaction:</strong> Your satisfaction is our guarantee. If you're not happy, we'll make it right.</p>
+        </div>
+
+        <!-- Journey Timeline -->
+        <h2 class="section-title" style="margin-top: 100px;">Our Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2020</div>
+                    <h4>The Beginning</h4>
+                    <p>Fresh Diet was founded with a passion for bringing healthy fruits to our community. Started with a small shop and direct relationships with local farmers.</p>
+                </div>
+                <div class="timeline-image">🌾</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-image">📱</div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2021</div>
+                    <h4>Digital Expansion</h4>
+                    <p>Launched WhatsApp and phone ordering to make it easier for customers to order fresh fruits from home. Expanded our delivery area significantly.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2022</div>
+                    <h4>Growing Strong</h4>
+                    <p>Became the trusted fruit supplier for hundreds of families and businesses. Added more fruit varieties and improved delivery speed.</p>
+                </div>
+                <div class="timeline-image">📦</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-image">🌍</div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2024-2026</div>
+                    <h4>Today & Beyond</h4>
+                    <p>Now serving our community with a wide selection of premium organic fruits. Continuing to innovate and improve our service every day.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Fresh Diet - Premium Organic Fruits</p>
+        <p>Quality • Health • Freshness</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+</body>
+</html>
